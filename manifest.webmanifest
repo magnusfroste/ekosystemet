@@ -1,0 +1,1 @@
+{"name": "Ekosystemet", "short_name": "Ekosystemet", "start_url": "./", "display": "standalone", "background_color": "#eef4ec", "theme_color": "#2c5a3a", "lang": "sv", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}

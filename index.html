@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ekosystemet – rovdjur och byten, bärförmåga och näringskedjor</title>
+  <meta name="description" content="Utmaning i biologi för åk 7–9: simulera rovdjur och byten, bärförmåga, näringskedjor och energiflöde (10 %-regeln) och se vad som händer när en art försvinner eller en ny kommer.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#2c5a3a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Ekosystemet</h1>
+      <p class="lead">Rovdjur och byten, bärförmåga, näringskedjor och energiflöde – för dig som vill mer än att rabbla fakta. Varje station har en modell att experimentera med och uppgifter som klättrar från åk 7 till <b>Kluring</b>.</p>
+      <div class="stations">
+        <button class="station" data-go="pop" type="button"><span class="emoji" aria-hidden="true">〰</span><b>Rovdjur och byten</b><small>simulera harar och lodjur över tid</small><em class="reach" id="reach-pop"></em><i id="star-pop"></i></button>
+        <button class="station" data-go="grow" type="button"><span class="emoji" aria-hidden="true">∫</span><b>Bärförmåga</b><small>S-kurvan, tillväxt och hållbart fiske</small><em class="reach" id="reach-grow"></em><i id="star-grow"></i></button>
+        <button class="station" data-go="energy" type="button"><span class="emoji" aria-hidden="true">▲</span><b>Energipyramiden</b><small>näringskedjor och 10 %-regeln</small><em class="reach" id="reach-energy"></em><i id="star-energy"></i></button>
+        <button class="station" data-go="web" type="button"><span class="emoji" aria-hidden="true">✳</span><b>Näringsväven</b><small>när en art försvinner – eller en ny kommer</small><em class="reach" id="reach-web"></em><i id="star-web"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">★</span><b>Blandad utmaning</b><small>åtta uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <div class="row homefoot">
+        <button class="ghost" data-go="info" type="button">För läraren</button>
+        <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+      </div>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="pop" hidden data-title="Rovdjur och byten"></section>
+    <section class="screen st" id="grow" hidden data-title="Bärförmåga"></section>
+    <section class="screen st" id="energy" hidden data-title="Energipyramiden"></section>
+    <section class="screen st" id="web" hidden data-title="Näringsväven"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card infocard">
+        <p><b>Ekosystemet</b> är för elever i åk 7–9 som vill ha en utmaning i ekologi. Varje station har en levande modell att utforska först – med en förutsägelse innan eleven får se – och sedan sex uppgifter som klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till <b>Kluring</b> (en försmak av gymnasiet). Två missar ger en lättare uppgift; ledtrådar finns i tre steg, och den som klarar sig utan ledtrådar får en extra stjärna.</p>
+        <h3>Det här tränar appen (Lgr22, biologi 7–9)</h3>
+        <ul class="lgr">
+          <li><b>BI.7-9.1.3</b> Lokala och globala ekosystem. Sambanden mellan populationer och tillgängliga resurser. Fotosyntes, cellandning, materiens kretslopp och energins flöden. <span>– rovdjur och byten, bärförmåga, näringskedjor, näringsvävar och 10 %-regeln.</span></li>
+          <li><b>BI.7-9.1.4</b> Människans påverkan på naturen lokalt och globalt samt hur man på individ- och samhällsnivå kan främja hållbar utveckling. Betydelsen av biologisk mångfald och ekosystemtjänster. <span>– jakt, hållbart fiske, nya arter som sprids och arter som försvinner.</span></li>
+          <li><b>BI.7-9.3.2</b> Sambandet mellan biologiska undersökningar och utvecklingen av begrepp och förklaringsmodeller. De biologiska förklaringsmodellernas historiska framväxt, användbarhet och föränderlighet. <span>– eleverna arbetar med förenklade modeller, förutsäger, testar och diskuterar vad modellerna inte tar med.</span></li>
+        </ul>
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol>
+          <li>Visa Rovdjur och byten på tavlan: låt klassen förutsäga vad som händer när lodjuren försvinner, och testa sedan.</li>
+          <li>Eleverna arbetar i par med en station i 10–15 minuter; den som når Kluring förklarar sin lösning för en annan grupp.</li>
+          <li>Avsluta med en Utmaning, till exempel "få duvhöken att försvinna med så få ingrepp som möjligt", och diskutera vad modellen saknar jämfört med en riktig skog.</li>
+        </ol>
+        <h3>Om modellerna</h3>
+        <p>Modellerna är medvetet förenklade. Rovdjur och byten följer en Lotka–Volterra-modell med begränsad mat för bytet, Bärförmåga en logistisk tillväxt år för år, och 10 %-regeln är ett ungefärligt medelvärde (i verkligheten varierar det mellan arter och ekosystem). Näringsväven är ett exempel och visar inte allt som djuren äter.</p>
+        <p class="fine">Inget konto, ingen reklam. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
